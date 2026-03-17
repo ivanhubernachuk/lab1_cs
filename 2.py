@@ -73,6 +73,11 @@ def main():
         is_correct = (my_b64 == lib_b64)
         print(f"{filename:<15} | {'УСПІШНО (100% співпадіння)' if is_correct else 'ПОМИЛКА'}")
         
+        out_filename = filename.replace('.txt', '_base64.txt')
+        out_filepath = os.path.join(folder, out_filename)
+        with open(out_filepath, 'w', encoding='utf-8') as out_f:
+            out_f.write(my_b64)
+        
         with open(filepath, 'r', encoding='utf-8') as f:
             str_text = f.read()
             
